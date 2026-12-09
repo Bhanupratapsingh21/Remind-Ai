@@ -106,7 +106,7 @@ async function main() {
   console.log(`  SPEKO_WEBHOOK_SECRET=<the secret above>`);
 }
 
-main().catch((error) => {
+main().then(() => process.exit(0)).catch((error) => {
   console.error("Speko setup failed:", error.response ? describeSpekoError(error) : error.message);
   process.exit(1);
 });

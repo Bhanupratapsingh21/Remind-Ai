@@ -10,7 +10,8 @@
     "prisma:generate": "prisma generate",
     "prisma:db:push": "prisma db push",
     "speko:setup": "tsx src/scripts/speko-setup.ts",
-    "speko:call": "tsx src/scripts/speko-test-call.ts"
+    "speko:call": "tsx src/scripts/speko-test-call.ts",
+    "demo:call": "tsx src/scripts/demo-call.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.4.1",
