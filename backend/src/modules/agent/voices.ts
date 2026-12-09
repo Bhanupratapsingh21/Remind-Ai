@@ -93,7 +93,7 @@ export const CHARACTERS: Record<Tone, Character> = {
     first: (name, title, sender) =>
       sender
         ? `Hello ${name} beta! Main Remind ki AI Mummy bol rahi hoon, ${sender} ne bheja hai mujhe. ${title} ka time ho gaya hai, pata hai na?`
-        : `${name} beta! Uth gaye ki nahi? ${title} ka time ho gaya hai. Mummy ko jhooth mat bolna, haan!`,
+        : `${name} beta! ${title} ka time ho gaya hai. Kiya ki nahi? Mummy ko jhooth mat bolna, haan!`,
   },
   desidad: {
     gender: "male",
