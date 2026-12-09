@@ -35,6 +35,9 @@ const TTS_MODELS: Record<string, string> = {
   openai: "gpt-4o-mini-tts",
 };
 
+/** Voice vendor -> TTS provider id where they differ (Gemini voices are "google:Kore", the provider is "google-tts") */
+const TTS_VENDORS: Record<string, string> = { google: "google-tts" };
+
 /** Hard cap per call: a forgotten line must not bill for long */
 const MAX_CALL_SECONDS = 240;
 
@@ -86,7 +89,8 @@ export class SpekoService {
     const provider = voice.split(":")[0];
     const model = ENV.SPEKO_TTS_MODEL || TTS_MODELS[provider];
     const llm = this.llmPins();
-    const tts = model ? [`${provider}:${model}`] : undefined;
+    // Catalog voices are "<voice vendor>:<id>"; the TTS pin uses the provider id from GET /v1/providers/known
+    const tts = model ? [`${TTS_VENDORS[provider] || provider}:${model}`] : undefined;
     if (!llm.length && !tts) return { voice };
     return { voice, constraints: { allowedProviders: { ...(llm.length ? { llm } : {}), ...(tts ? { tts } : {}) } } };
   }

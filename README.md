@@ -4,7 +4,7 @@
 
 **Gemini runs the call.** Google Gemini is the brain of every conversation (understanding you, choosing what to do, calling the tools) and can be its voice too. The call runs on [Speko](https://speko.ai), which carries the phone line, speech-to-text and Gemini in one real-time pipeline.
 
-Built for the **End-to-End Calling Agent** track of the *Build with Gemini* mini hackathon at Google Cloud Community Days Udaipur 2026.
+Entry for the **End-to-End Calling Agent** track of the *Build with Gemini* mini hackathon at Google Cloud Community Days Udaipur 2026.
 
 ---
 
@@ -38,10 +38,12 @@ Notifications are easy to swipe away. A phone call isn't. Remind calls you like 
 | Part of the call | Model | Where it's set |
 |---|---|---|
 | Brain: conversation, decisions, tool calls | `gemini-3.8-flash`, failover to `gemini-3.7-flash` | `SPEKO_LLM`, pinned on every call in [`speko.service.ts`](backend/src/modules/speko/speko.service.ts) |
-| Voice (Kore, Zephyr, Charon, Puck) | `gemini-3.8-flash-lite-tts` | [`agent/voices.ts`](backend/src/modules/agent/voices.ts) |
+| Voice (Kore, Zephyr, Charon, Puck) | `gemini-3.8-flash-lite-tts` (Gemini voices are the default) | [`agent/voices.ts`](backend/src/modules/agent/voices.ts) |
 | Prompt and tool definitions | n/a | [`agent/agent.prompt.ts`](backend/src/modules/agent/agent.prompt.ts) |
 
-The model is pinned through Speko's router (`constraints.allowedProviders.llm`), so every call runs on Gemini. The ids come from Speko's provider catalog (`GET /v1/providers/known`). The voice samples in `landing-page/public/voices/` were generated with Gemini TTS through Speko.
+The model is pinned through Speko's router (`constraints.allowedProviders.llm`), so every call runs on Gemini. The ids come from Speko's provider catalog (`GET /v1/providers/known`). The samples for the four Gemini voices (`kore`, `zephyr`, `charon`, `puck` in `landing-page/public/voices/`) were generated with Gemini TTS through Speko. The other voices in the picker use other TTS providers on Speko.
+
+Not everything on the call is Gemini: Speko's router picks the speech-to-text model, and Speko writes the post-call summary with its own analysis model. Gemini decides what happens on the call, and speaks it when a Gemini voice is chosen.
 
 ## Architecture
 
