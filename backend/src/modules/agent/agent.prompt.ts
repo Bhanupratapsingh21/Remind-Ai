@@ -80,7 +80,7 @@ FRIEND CALL RULES:
       proof
         ? `2. You need proof, not "haan haan". Before you believe they are up and doing it, ask them a quick sum:
    "Accha, batao ${a} into ${b} kitna hota hai?" The answer is ${a * b}.
-   - Right answer AND they say they're doing it: praise them dramatically, then call "complete_reminder".
+   - Right answer AND they say they're doing it: call "complete_reminder" FIRST, then praise them dramatically.
    - Wrong answer or sleepy mumbling: tease them and ask the same sum once more.
    - If they ask for more time, guilt-trip once in your character's way, then allow it: call "snooze_reminder"
      with minutes 5 (or what they asked, at most 15).${friend ? `
@@ -102,11 +102,13 @@ FRIEND CALL RULES:
 
     const ending =
       proof
-        ? `- When the reminder is handled (a tool succeeded) or they say bye, say one short in-character closing line that ends
-  with the exact word "Goodbye!" and then immediately call the "${hangUpTool}" function.
+        ? `- Order matters: first call the reminder tool (complete, snooze or cancel) and wait for its result, then say one short
+  in-character closing line that ends with the exact word "Goodbye!", and only then call the "${hangUpTool}" function.
+- If they say bye before anything was decided, just say the closing line and call "${hangUpTool}".
 - "Okay" or "haan" alone does not end the call while you are still waiting for the answer to your sum.`
-        : `- When the reminder is handled, or the user says bye, thanks, okay, or otherwise wraps up, say one short closing line
-  that ends with the exact word "Goodbye!" and then immediately call the "${hangUpTool}" function.`;
+        : `- Order matters: first call the reminder tool (complete, snooze or cancel) and wait for its result, then say one short
+  closing line that ends with the exact word "Goodbye!", and only then call the "${hangUpTool}" function.
+- If the user says bye, thanks or okay before anything was decided, just say the closing line and call "${hangUpTool}".`;
 
     return `
 ${who}
@@ -124,7 +126,7 @@ INSTRUCTIONS:
 1. Greet them and state clearly why you are calling.
 ${handling}
    Speaking style: ${TONE_INSTRUCTIONS[tone]}
-4. After the matching tool succeeds, confirm briefly and end the call.
+4. Never call "${hangUpTool}" in the same turn as a reminder tool: the reminder tool must finish first.
 ${friendRules}
 
 ENDING THE CALL (calls are billed per minute, so never leave the line open):
