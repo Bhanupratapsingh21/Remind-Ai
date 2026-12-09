@@ -1,0 +1,76 @@
+# Render Blueprint for the Remind backend (API + BullMQ worker in one process).
+# Render dashboard > New > Blueprint > pick this repo. Fill the "sync: false" values when asked.
+services:
+  - type: web
+    name: remind-backend
+    runtime: node
+    region: singapore # closest Render region to India
+    plan: starter # not "free": free instances sleep, and a sleeping worker never places calls
+    buildCommand: npm ci --include=dev && npm run build:backend
+    startCommand: npm --workspace=backend run start
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+        - package.json
+        - package-lock.json
+        - render.yaml
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: SPEKO_LLM
+        value: gemini:gemini-3.8-flash,gemini:gemini-3.7-flash
+      - key: MAX_CALLS_PER_USER_PER_DAY
+        value: "20"
+      # Values you paste in the Render dashboard
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      # Speko: run `npm run speko:setup` once to get the agent id and webhook secret
+      - key: SPEKO_API_KEY
+        sync: false
+      - key: SPEKO_AGENT_ID
+        sync: false
+      - key: SPEKO_WEBHOOK_SECRET
+        sync: false
+      - key: SPEKO_FROM_NUMBER
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: ADMIN_ALERT_EMAIL
+        sync: false
+      # Dodo Payments (optional until you sell plans)
+      - key: DODO_PAYMENTS_API_KEY
+        sync: false
+      - key: DODO_PAYMENTS_WEBHOOK_KEY
+        sync: false
+      - key: DODO_ENVIRONMENT
+        value: test_mode
+      - key: DODO_PRODUCT_BASIC
+        sync: false
+      - key: DODO_PRODUCT_PRO
+        sync: false
+      # Optional: leave unset to use Render's own URL (RENDER_EXTERNAL_URL) for Speko webhooks.
+      # Set it once you put the API on a custom domain such as https://api.yourdomain.com
+      - key: WEBHOOK_BASE_URL
+        sync: false
