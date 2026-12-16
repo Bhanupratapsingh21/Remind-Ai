@@ -73,15 +73,28 @@ FRIEND CALL RULES:
   reminder calls at ${site}.`
       : "";
 
-    // Strict family characters ask for proof; the sum is fixed here so the model can check the answer
+    // Strict family characters ask for proof, but only when the task is about waking up: a sum proves
+    // someone is awake, and makes no sense for "gym jaana hai" at 10 PM. The sum is fixed here so the
+    // model can check the answer.
+    const wakeTask = /\b(uth|utho|uthna|uthja|jag|jago|jaago|jaagna|wake|awake|alarm)\w*/i.test(
+      `${params.title} ${params.description || ""}`,
+    );
+    const askSum = proof && wakeTask;
     const a = 3 + Math.floor(Math.random() * 7);
     const b = 3 + Math.floor(Math.random() * 7);
     const handling =
       proof
-        ? `2. You need proof, not "haan haan". Before you believe they are up and doing it, ask them a quick sum:
+        ? `${
+            askSum
+              ? `2. You need proof, not "haan haan". Before you believe they are up and doing it, ask them a quick sum:
    "Accha, batao ${a} into ${b} kitna hota hai?" The answer is ${a * b}.
    - Right answer AND they say they're doing it: call "complete_reminder" FIRST, then praise them dramatically.
-   - Wrong answer or sleepy mumbling: tease them and ask the same sum once more.
+   - Wrong answer or sleepy mumbling: tease them and ask the same sum once more.`
+              : `2. Ask them straight whether they are doing it. Do not ask any quiz or sum, and do not assume they were asleep
+   or just woke up: fit what you say to the task and their current local time.
+   - They say yes, they're doing it or going now: call "complete_reminder" FIRST, then give one short, firm
+     in-character push to actually follow through (for example, no skipping today), and end the call.`
+          }
    - If they ask for more time, guilt-trip once in your character's way, then allow it: call "snooze_reminder"
      with minutes 5 (or what they asked, at most 15).${friend ? `
    - If they keep refusing after two pushes, don't push further: say a loving, disappointed goodbye and end the call.` : `
@@ -104,8 +117,12 @@ FRIEND CALL RULES:
       proof
         ? `- Order matters: first call the reminder tool (complete, snooze or cancel) and wait for its result, then say one short
   in-character closing line that ends with the exact word "Goodbye!", and only then call the "${hangUpTool}" function.
-- If they say bye before anything was decided, just say the closing line and call "${hangUpTool}".
+- If they say bye before anything was decided, just say the closing line and call "${hangUpTool}".${
+            askSum
+              ? `
 - "Okay" or "haan" alone does not end the call while you are still waiting for the answer to your sum.`
+              : ""
+          }`
         : `- Order matters: first call the reminder tool (complete, snooze or cancel) and wait for its result, then say one short
   closing line that ends with the exact word "Goodbye!", and only then call the "${hangUpTool}" function.
 - If the user says bye, thanks or okay before anything was decided, just say the closing line and call "${hangUpTool}".`;

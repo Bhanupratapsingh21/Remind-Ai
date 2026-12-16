@@ -103,7 +103,7 @@ export const CHARACTERS: Record<Tone, Character> = {
     first: (name, title, sender) =>
       sender
         ? `Hello ${name}. Main Remind ka AI Papa bol raha hoon, ${sender} ne yaad dilane ko bola hai. ${title}. Ho raha hai ya nahi?`
-        : `${name}. Papa bol raha hoon. ${title} ka time ho gaya. Ho raha hai ya main aaun?`,
+        : `${name}. Papa bol raha hoon. ${title}, time ho gaya hai. Ho raha hai ya main aaun?`,
   },
   bhai: {
     gender: "male",
