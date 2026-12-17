@@ -6,6 +6,10 @@
 
 Entry for the **End-to-End Calling Agent** track of the *Build with Gemini* mini hackathon at Google Cloud Community Days Udaipur 2026.
 
+- **Live app:** [remind.bpss.in](https://remind.bpss.in)
+- **Demo video:** [youtu.be/or4FOdsWBAs](https://youtu.be/or4FOdsWBAs)
+- **Pitch deck:** [remind-ai-pitch.vercel.app](https://remind-ai-pitch.vercel.app) (source in [`pitch-deck/`](pitch-deck/), PDF: [`Remind-AI-Pitch-Deck.pdf`](pitch-deck/Remind-AI-Pitch-Deck.pdf))
+
 ---
 
 ## The problem
